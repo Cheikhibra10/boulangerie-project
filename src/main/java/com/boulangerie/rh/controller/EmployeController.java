@@ -48,11 +48,12 @@ public class EmployeController {
         return employeService.autocomplete(q);
     }
 
+    @Deprecated
     @PostMapping
-    @Operation(summary = "Créer un employé", description = "Créer un nouvel employé avec les informations fournies.")
+    @Operation(summary = "[DEPRECATED] Créer un employé", description = "DEPRECATED: Utilisez POST /api/v1/contrats pour créer un contrat (qui crée l'employé automatiquement)")
     @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     public ResponseEntity<EmployeDto> create(@Valid @RequestBody CreateEmployeRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.create(request));
+        throw new UnsupportedOperationException("Endpoint déprécié. Créez un contrat pour embaucher un employé.");
     }
 
     @GetMapping("/{id}")

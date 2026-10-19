@@ -1,12 +1,16 @@
 package com.boulangerie.rh.model;
 
 import com.boulangerie.shared.model.AbstractAuditingEntity;
+import com.boulangerie.shared.utils.PhoneUtils;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
 import java.time.LocalDate;
+
+import static com.boulangerie.shared.utils.ValidatorsUtils.blankToNull;
+import static com.boulangerie.shared.utils.ValidatorsUtils.requireText;
 
 @Entity
 @Table(
@@ -59,6 +63,39 @@ public class Employe extends AbstractAuditingEntity {
     @Column(name = "livreur_id")
     private Long livreurId;
 
+    public static Employe createNew(LocalDate dateEmbauche) {
+        Employe employe = new Employe();
+        employe.setDateEmbauche(dateEmbauche);
+        employe.setStatut(StatutEmploye.ACTIF);
+        return employe;
+    }
+
+    public void linkToUtilisateur(Long utilisateurId, String prenom, String nom, 
+                                   String email, String telephone) {
+        this.utilisateurId = utilisateurId;
+        this.prenom = requireText(prenom, "Le prénom de l'utilisateur est obligatoire.");
+        this.nom = requireText(nom, "Le nom de l'utilisateur est obligatoire.");
+        this.email = blankToNull(email);
+        this.telephone = PhoneUtils.requiredValidFormat(
+                requireText(telephone, "Le numéro de téléphone est obligatoire."));
+    }
+
+    public void linkToLivreur(Long livreurId, String prenom, String nom, String telephone) {
+        this.livreurId = livreurId;
+        this.prenom = requireText(prenom, "Le prénom du livreur est obligatoire.");
+        this.nom = requireText(nom, "Le nom du livreur est obligatoire.");
+        this.telephone = PhoneUtils.requiredValidFormat(
+                requireText(telephone, "Le numéro de téléphone est obligatoire."));
+    }
+
+    public void setManualIdentity(String prenom, String nom, String email, String telephone) {
+        this.prenom = requireText(prenom, "Le prénom est obligatoire.");
+        this.nom = requireText(nom, "Le nom est obligatoire.");
+        this.email = blankToNull(email);
+        this.telephone = PhoneUtils.requiredValidFormat(
+                requireText(telephone, "Le téléphone est obligatoire."));
+    }
+
     public String getNomComplet() {
         return prenom + " " + nom;
     }
@@ -77,6 +114,5 @@ public class Employe extends AbstractAuditingEntity {
 
     public void unlinkUtilisateur() {
         this.utilisateurId = null;
-        // email / nom / prenom kept as HR snapshot
     }
 }

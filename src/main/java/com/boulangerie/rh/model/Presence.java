@@ -58,6 +58,9 @@ public class Presence extends AbstractAuditingEntity {
         if (statut == null) {
             throw new BadRequestException("Le statut de présence est obligatoire.");
         }
+        if(heureArrivee == null && heureDepart == null) {
+            throw new BadRequestException("Au moins une heure d'arrivée ou de départ doit être renseignée.");
+        }
         if (heureArrivee != null && heureDepart != null && heureDepart.isBefore(heureArrivee)) {
             throw new BadRequestException(
                     "L'heure de départ ne peut pas être antérieure à l'heure d'arrivée.");

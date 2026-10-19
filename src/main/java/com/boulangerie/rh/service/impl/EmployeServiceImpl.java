@@ -42,34 +42,11 @@ public class EmployeServiceImpl implements EmployeService {
     private final UtilisateurLookupApi utilisateurLookupApi;
     private final LivreurLookupApi livreurLookupApi;
 
+    @Deprecated
     @Override
     public EmployeDto create(CreateEmployeRequest request) {
-        Employe employe = employeMapper.toEntity(request);
-        employe.setDateEmbauche(requireDate(request.dateEmbauche(), "La date d'embauche est obligatoire"));
-        employe.setStatut(StatutEmploye.ACTIF);
-
-        // Identity: utilisateur XOR livreur XOR manual (by design)
-        if (request.utilisateurId() != null) {
-            linkUtilisateur(employe, request.utilisateurId());
-        } else if (request.livreurId() != null) {
-            linkLivreur(employe, request.livreurId());
-        } else {
-            applyManualIdentity(
-                    employe,
-                    request.prenom(),
-                    request.nom(),
-                    request.email(),
-                    request.telephone()
-            );
-        }
-
-        // Uniqueness on the telephone actually stored
-        assertTelephoneUnique(employe.getTelephone(), null);
-
-        employe = employeRepository.saveAndFlush(employe);
-        employe.assignMatriculeFromId();
-
-        return employeMapper.toDto(employeRepository.save(employe));
+        throw new UnsupportedOperationException(
+                "La création directe d'employé est obsolète. Utilisez ContratService.create() pour créer un contrat (qui crée l'employé automatiquement).");
     }
 
     @Override

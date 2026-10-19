@@ -1,6 +1,7 @@
 package com.boulangerie.rh.service.impl;
 
 import com.boulangerie.rh.dto.*;
+import com.boulangerie.rh.factory.EmployeFactory;
 import com.boulangerie.rh.mapper.ContratMapper;
 import com.boulangerie.rh.model.*;
 import com.boulangerie.rh.repository.ContratRepository;
@@ -30,11 +31,11 @@ public class ContratServiceImpl implements ContratService {
     private final ContratRepository contratRepository;
     private final EmployeRepository employeRepository;
     private final ContratMapper contratMapper;
+    private final EmployeFactory employeFactory;
 
     @Override
     public ContratDto create(CreateContratRequest request) {
-        Employe employe = employeRepository.findById(request.employeId())
-                .orElseThrow(() -> new EntityNotFoundException("Employé introuvable"));
+        Employe employe = resolveOrCreateEmploye(request);
 
         if (contratRepository.existsByEmployeIdAndStatut(employe.getId(), StatutContrat.ACTIF)) {
             throw new BadRequestException("Cet employé a déjà un contrat actif.");
@@ -45,6 +46,20 @@ public class ContratServiceImpl implements ContratService {
         contrat.valider();
 
         return contratMapper.toDto(contratRepository.save(contrat));
+    }
+
+    private Employe resolveOrCreateEmploye(CreateContratRequest request) {
+        if (request.employeId() != null) {
+            return employeRepository.findById(request.employeId())
+                    .orElseThrow(() -> new EntityNotFoundException("Employé introuvable"));
+        }
+
+        return employeFactory.createFromIdentity(
+                request.dateDebut(),
+                request.utilisateurId(),
+                request.livreurId(),
+                request.manualIdentity()
+        );
     }
 
     @Override
