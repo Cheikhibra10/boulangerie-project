@@ -28,7 +28,16 @@ jobs:
           cache: maven
 
       # Docker est disponible sur le runner : SmokeTest utilise Testcontainers (PostgreSQL)
+      - name: Vérifier Docker pour Testcontainers
+        run: |
+          docker version
+          docker info
+          test -S /var/run/docker.sock
+          ls -l /var/run/docker.sock
+
       - name: Build et tests
+        env:
+          DOCKER_HOST: unix:///var/run/docker.sock
         run: mvn -B -ntp verify
 
       - name: Rapports de tests (en cas d'échec)
