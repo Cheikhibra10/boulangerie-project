@@ -2,8 +2,6 @@ package com.boulangerie.production.service.impl;
 
 import com.boulangerie.administration.api.LivreurLookupApi;
 import com.boulangerie.administration.api.ProduitLookupApi;
-import com.boulangerie.administration.model.Produit;
-import com.boulangerie.administration.repository.ProduitRepository;
 import com.boulangerie.production.dto.*;
 import com.boulangerie.production.exception.LivreurSansDistributionException;
 import com.boulangerie.production.mapper.DestinationMapper;

@@ -7,7 +7,8 @@
                 "shared::utils",
                 "shared::specification",
                 "comptabilite::api",
-                "administration::api"
+                "administration::api",
+                "production::api"
         }
 )
 

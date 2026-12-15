@@ -1,7 +1,6 @@
 // ventes/dto/LigneVenteRequestDto.java
 package com.boulangerie.ventes.dto;
 
-import com.boulangerie.ventes.model.TypeVenteLigne;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;

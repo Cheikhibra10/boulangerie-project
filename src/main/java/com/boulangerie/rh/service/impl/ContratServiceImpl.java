@@ -35,31 +35,45 @@ public class ContratServiceImpl implements ContratService {
 
     @Override
     public ContratDto create(CreateContratRequest request) {
-        Employe employe = resolveOrCreateEmploye(request);
+        validateNoActiveContract(request);
 
-        if (contratRepository.existsByEmployeIdAndStatut(employe.getId(), StatutContrat.ACTIF)) {
-            throw new BadRequestException("Cet employé a déjà un contrat actif.");
-        }
+        Employe employe = employeFactory.createFromIdentity(
+                request.dateDebut(),
+                request.utilisateurId(),
+                request.livreurId(),
+                request.manualIdentity()
+        );
 
-        Contrat contrat = contratMapper.toEntity(request, employe);
+        Contrat contrat = contratMapper.toEntity(request);
+        contrat.setEmploye(employe);
+        contrat.setEquipe(request.equipe());
+        contrat.setJourRepos(request.jourRepos());
         contrat.setStatut(StatutContrat.ACTIF);
         contrat.valider();
 
         return contratMapper.toDto(contratRepository.save(contrat));
     }
 
-    private Employe resolveOrCreateEmploye(CreateContratRequest request) {
-        if (request.employeId() != null) {
-            return employeRepository.findById(request.employeId())
-                    .orElseThrow(() -> new EntityNotFoundException("Employé introuvable"));
+    private void validateNoActiveContract(CreateContratRequest request) {
+        if (request.utilisateurId() != null) {
+            employeRepository.findByUtilisateurId(request.utilisateurId()).ifPresent(employe -> {
+                if (contratRepository.existsByEmployeIdAndStatut(employe.getId(), StatutContrat.ACTIF)) {
+                    throw new BadRequestException("Cet utilisateur a déjà un contrat actif.");
+                }
+            });
+        } else if (request.livreurId() != null) {
+            employeRepository.findByLivreurId(request.livreurId()).ifPresent(employe -> {
+                if (contratRepository.existsByEmployeIdAndStatut(employe.getId(), StatutContrat.ACTIF)) {
+                    throw new BadRequestException("Ce livreur a déjà un contrat actif.");
+                }
+            });
+        } else if (request.manualIdentity() != null) {
+            employeRepository.findByTelephone(request.manualIdentity().telephone()).ifPresent(employe -> {
+                if (contratRepository.existsByEmployeIdAndStatut(employe.getId(), StatutContrat.ACTIF)) {
+                    throw new BadRequestException("Une personne avec ce numéro de téléphone a déjà un contrat actif.");
+                }
+            });
         }
-
-        return employeFactory.createFromIdentity(
-                request.dateDebut(),
-                request.utilisateurId(),
-                request.livreurId(),
-                request.manualIdentity()
-        );
     }
 
     @Override

@@ -4,7 +4,6 @@ package com.boulangerie.production.repository;
 import com.boulangerie.production.model.CanalDistribution;
 import com.boulangerie.production.model.DestinationProduction;
 import com.boulangerie.production.model.EtatPain;
-import com.boulangerie.production.model.LotProduction;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -87,5 +86,16 @@ public interface DestinationProductionRepository extends JpaRepository<Destinati
     List<DestinationProduction> findByDateBetweenAndEtatPain(LocalDate debut, LocalDate fin, EtatPain etatPain);
 
     Page<DestinationProduction> findAll(Specification<DestinationProduction> spec, Pageable pageable);
+
+    // DestinationProductionRepository
+    long countByDateAndCanal(LocalDate date, CanalDistribution canal);
+
+    @Query("""
+    SELECT COUNT(d) FROM DestinationProduction d
+    WHERE d.date = :date
+      AND d.canal = : canal
+      AND (d.quantite - COALESCE(d.quantiteConsommee, 0)) > 0
+    """)
+    long countBoutiqueWithStockRemaining(@Param("date") LocalDate date, @Param("canal") CanalDistribution canal);
 }
 

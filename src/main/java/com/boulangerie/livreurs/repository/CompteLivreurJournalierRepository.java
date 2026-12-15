@@ -1,6 +1,5 @@
 package com.boulangerie.livreurs.repository;
 
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.livreurs.model.CompteLivreurJournalier;
 import com.boulangerie.livreurs.model.StatutCompteRendu;
 import org.springframework.data.domain.Page;

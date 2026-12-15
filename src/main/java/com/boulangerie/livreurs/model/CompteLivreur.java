@@ -1,7 +1,6 @@
 // livreurs/model/CompteLivreur.java
 package com.boulangerie.livreurs.model;
 
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.shared.model.AbstractAuditingEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

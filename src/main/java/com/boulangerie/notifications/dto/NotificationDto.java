@@ -13,14 +13,15 @@ public record NotificationDto(
         Instant createdAt,
         boolean read
 ) {
-    public static NotificationDto from(Notification notification) {
+    /** {@code username} sert à calculer l'état « lu » pour cet utilisateur ; {@code null} = jamais lu (diffusion). */
+    public static NotificationDto from(Notification notification, String username) {
         return new NotificationDto(
                 notification.getId(),
                 notification.getType(),
                 notification.getMessage(),
                 notification.getMontant(),
                 notification.getCreatedAt(),
-                notification.isRead()
+                notification.isReadBy(username)
         );
     }
 }

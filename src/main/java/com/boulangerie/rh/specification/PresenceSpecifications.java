@@ -2,7 +2,6 @@ package com.boulangerie.rh.specification;
 
 import com.boulangerie.rh.dto.PresenceFilter;
 import com.boulangerie.rh.model.Presence;
-import com.boulangerie.rh.model.StatutPresence;
 import com.boulangerie.shared.specification.SearchSpecifications;
 import org.springframework.data.jpa.domain.Specification;
 

@@ -4,7 +4,6 @@ import com.boulangerie.administration.api.LivreurLookupApi;
 import com.boulangerie.administration.api.UtilisateurLookupApi;
 import com.boulangerie.rh.dto.CreateContratRequest;
 import com.boulangerie.rh.model.Employe;
-import com.boulangerie.rh.model.StatutEmploye;
 import com.boulangerie.rh.repository.EmployeRepository;
 import com.boulangerie.shared.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;

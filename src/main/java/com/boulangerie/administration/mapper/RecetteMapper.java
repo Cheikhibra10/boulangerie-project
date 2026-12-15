@@ -1,10 +1,7 @@
 package com.boulangerie.administration.mapper;
 
 import com.boulangerie.administration.dto.RecetteDto;
-import com.boulangerie.administration.model.Produit;
 import com.boulangerie.administration.model.Recette;
-import com.boulangerie.administration.repository.ProduitRepository;
-import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

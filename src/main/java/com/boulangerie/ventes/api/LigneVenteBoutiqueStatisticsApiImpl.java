@@ -1,6 +1,5 @@
 package com.boulangerie.ventes.api;
 
-import com.boulangerie.administration.model.TypeProduit;
 import com.boulangerie.administration.service.ProduitService;
 import com.boulangerie.ventes.model.TypeVenteLigne;
 import com.boulangerie.ventes.repository.LigneVenteBoutiqueRepository;

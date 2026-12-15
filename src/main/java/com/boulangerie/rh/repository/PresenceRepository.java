@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface PresenceRepository
@@ -13,4 +15,8 @@ public interface PresenceRepository
                 JpaSpecificationExecutor<Presence> {
 
     boolean existsByEmployeIdAndDate(Long employeId, LocalDate date);
+
+    Optional<Presence>  findByEmployeIdAndDate(Long employeId, LocalDate date);
+
+    List<Presence> findByEmployeIdAndDateBetweenOrderByDateAsc(Long employeId, LocalDate chargeDebut, LocalDate chargeFin);
 }

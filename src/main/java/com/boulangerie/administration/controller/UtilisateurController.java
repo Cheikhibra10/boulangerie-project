@@ -1,7 +1,5 @@
 package com.boulangerie.administration.controller;
 
-import com.boulangerie.administration.dto.FournisseurDto;
-import com.boulangerie.administration.dto.RegisterUtilisateurRequestDto;
 import com.boulangerie.administration.dto.UtilisateurDto;
 import com.boulangerie.administration.model.RoleUtilisateur;
 import com.boulangerie.administration.model.Utilisateur;

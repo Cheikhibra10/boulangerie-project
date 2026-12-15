@@ -2,7 +2,6 @@ package com.boulangerie.livreurs.controller;
 
 import com.boulangerie.livreurs.dto.*;
 import com.boulangerie.livreurs.service.CommissionRegleService;
-import com.boulangerie.shared.dto.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

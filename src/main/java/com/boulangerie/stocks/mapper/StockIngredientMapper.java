@@ -1,9 +1,6 @@
 // stocks/mapper/StockIngredientMapper.java
 package com.boulangerie.stocks.mapper;
 
-import com.boulangerie.administration.model.Ingredient;
-import com.boulangerie.administration.repository.IngredientRepository;
-import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.mapper.EntityMapper;
 import com.boulangerie.stocks.dto.StockIngredientDto;
 import com.boulangerie.stocks.model.StockIngredient;

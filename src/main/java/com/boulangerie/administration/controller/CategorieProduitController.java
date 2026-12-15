@@ -1,7 +1,6 @@
 package com.boulangerie.administration.controller;
 
 import com.boulangerie.administration.dto.CategorieProduitDto;
-import com.boulangerie.administration.dto.RecetteDto;
 import com.boulangerie.administration.model.CategorieProduit;
 import com.boulangerie.administration.service.CategorieProduitService;
 import com.boulangerie.shared.controller.GenericCrudController;

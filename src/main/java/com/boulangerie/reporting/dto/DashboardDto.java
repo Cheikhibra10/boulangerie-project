@@ -1,7 +1,6 @@
 package com.boulangerie.reporting.dto;
 
 import com.boulangerie.reporting.dto.KpiDto;
-import com.boulangerie.shared.dto.AbstractAuditingDto;
 import lombok.*;
 import lombok.experimental.Accessors;
 

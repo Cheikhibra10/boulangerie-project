@@ -1,8 +1,6 @@
 package com.boulangerie.livreurs.repository;
 
 import aj.org.objectweb.asm.commons.Remapper;
-import com.boulangerie.administration.model.Livreur;
-import com.boulangerie.administration.model.Produit;
 import com.boulangerie.livreurs.model.CommissionRegle;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

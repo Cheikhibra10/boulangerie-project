@@ -28,7 +28,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 
-import static com.boulangerie.shared.utils.DateUtils.requireDate;
 import static com.boulangerie.shared.utils.ValidatorsUtils.blankToNull;
 import static com.boulangerie.shared.utils.ValidatorsUtils.requireText;
 

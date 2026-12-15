@@ -7,12 +7,14 @@ import com.boulangerie.rh.dto.GenererBulletinRequest;
 import com.boulangerie.rh.mapper.BulletinPaieMapper;
 import com.boulangerie.rh.model.*;
 import com.boulangerie.rh.repository.AbsenceRepository;
-import com.boulangerie.rh.repository.AvanceSalaireRepository;
 import com.boulangerie.rh.repository.BulletinPaieRepository;
 import com.boulangerie.rh.repository.ContratRepository;
 import com.boulangerie.rh.repository.EmployeRepository;
+import com.boulangerie.rh.service.AvanceDeductions;
 import com.boulangerie.rh.service.BulletinPaieService;
+import com.boulangerie.rh.service.HeuresPaieService;
 import com.boulangerie.rh.specification.BulletinPaieSpecifications;
+import com.boulangerie.rh.utils.AbsenceDeductionCalculator;
 import com.boulangerie.shared.exception.BadRequestException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -22,24 +24,24 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class BulletinPaieServiceImpl implements BulletinPaieService {
 
-    private static final BigDecimal JOURS_OUVRABLES_PAR_MOIS = new BigDecimal("26");
-
     private final BulletinPaieRepository bulletinPaieRepository;
     private final EmployeRepository employeRepository;
     private final ContratRepository contratRepository;
     private final AbsenceRepository absenceRepository;
-    private final AvanceSalaireRepository avanceSalaireRepository;
     private final PeriodeLookupApi periodeLookupApi;
     private final BulletinPaieMapper bulletinPaieMapper;
+    private final HeuresPaieService heuresPaieService;
+    private final AbsenceDeductionCalculator absenceCalculator;
+    private final AvanceDeductions avanceDeductions;
 
     @Override
     public BulletinPaieDto generer(GenererBulletinRequest request) {
@@ -55,7 +57,6 @@ public class BulletinPaieServiceImpl implements BulletinPaieService {
         PeriodeLookupApi.PeriodeInfo periode =
                 periodeLookupApi.getByIdOrThrow(request.periodeId());
 
-        // Contract must be ACTIF and cover the accounting period
         Contrat contrat = contratRepository
                 .findActifCouvrantPeriode(
                         employe.getId(),
@@ -72,58 +73,61 @@ public class BulletinPaieServiceImpl implements BulletinPaieService {
                                 )
                 ));
 
-        // Defense in depth (query already filters; domain rule stays explicit)
         if (!contrat.couvre(periode.dateDebut(), periode.dateFin())) {
             throw new BadRequestException(
-                    "Le contrat (du %s au %s) ne couvre pas la période du %s au %s."
-                            .formatted(
-                                    contrat.getDateDebut(),
-                                    contrat.getDateFin() != null ? contrat.getDateFin() : "…",
-                                    periode.dateDebut(),
-                                    periode.dateFin()
-                            )
-            );
+                    "Le contrat ne couvre pas la période demandée.");
         }
 
-        BigDecimal joursAbsents = calculerJoursAbsents(
+        verifierAbsencesEnAttente(employe.getId(), periode.dateDebut(), periode.dateFin());
+
+        List<Absence> absencesDeductibles = absenceRepository.findAbsencesDeductibles(
                 employe.getId(), periode.dateDebut(), periode.dateFin());
+        AbsenceDeductionCalculator.AbsenceResult absence =
+                absenceCalculator.calculer(absencesDeductibles, periode.dateDebut(), periode.dateFin(), contrat);
 
-        BigDecimal joursTravailles = JOURS_OUVRABLES_PAR_MOIS.subtract(joursAbsents);
-        if (joursTravailles.signum() < 0) {
-            joursTravailles = BigDecimal.ZERO;
-        }
+        HeuresPaieService.HeuresPaie heures = heuresPaieService.calculer(
+                employe.getId(), periode.dateDebut(), periode.dateFin(), contrat.getSalaireBase());
+        verifierPointages(heures);
 
-        List<AvanceSalaire> avances = avanceSalaireRepository
-                .findByEmployeIdAndStatut(employe.getId(), StatutAvance.APPROUVEE);
-
-        BigDecimal totalAvances = avances.stream()
-                .map(AvanceSalaire::getMontant)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-        BigDecimal retenuesManuelles = request.retenues() != null
-                ? request.retenues()
-                : BigDecimal.ZERO;
-
-        BigDecimal retenues = retenuesManuelles.add(totalAvances);
+        List<AvanceSalaire> avances = avanceDeductions.aDeduire(employe.getId());
+        BigDecimal retenues = (request.retenues() != null ? request.retenues() : BigDecimal.ZERO)
+                .add(avanceDeductions.total(avances))
+                .add(absence.retenue());
 
         BulletinPaie bulletin = new BulletinPaie()
                 .setEmploye(employe)
                 .setContrat(contrat)
                 .setPeriodeId(periode.id())
-                .setSalaireBrut(contrat.getSalaireBase())
                 .setRetenues(retenues)
-                .setJoursAbsents(joursAbsents)
-                .setJoursTravailles(joursTravailles)
-                .setStatut(StatutBulletin.BROUILLON);
+                .setJoursAbsents(absence.joursAbsents())
+                .setJoursTravailles(absence.joursTravailles())
+                .setStatut(StatutBulletin.BROUILLON)
+                .definirSalaire(contrat.getSalaireBase(), heuresPaieService.detail(heures));
 
         bulletin.recalculerNet();
         BulletinPaie saved = bulletinPaieRepository.save(bulletin);
-
-        for (AvanceSalaire avance : avances) {
-            avance.marquerDeduite(saved.getId());
-        }
+        avanceDeductions.marquerDeduites(avances, saved.getId());
 
         return toDtoWithPeriode(saved, periode);
+    }
+
+    /** A pending request has no pay consequence yet: wait for the manager's decision. */
+    private void verifierAbsencesEnAttente(Long employeId, LocalDate debut, LocalDate fin) {
+        long enAttente = absenceRepository.countEnAttenteDeDecision(employeId, debut, fin);
+        if (enAttente > 0) {
+            throw new BadRequestException(enAttente
+                    + " absence(s) en attente de décision sur la période : approuvez-les ou refusez-les avant de générer le bulletin.");
+        }
+    }
+
+    /** Fail fast: never pay on incomplete clock data. */
+    private void verifierPointages(HeuresPaieService.HeuresPaie heures) {
+        if (!heures.anomalies().isEmpty()) {
+            throw new BadRequestException("Pointages à corriger avant génération du bulletin : "
+                    + heures.anomalies().stream()
+                    .map(a -> a.date() + " (" + a.kind() + ")")
+                    .collect(Collectors.joining(", ")));
+        }
     }
 
     @Override
@@ -153,6 +157,7 @@ public class BulletinPaieServiceImpl implements BulletinPaieService {
     public BulletinPaieDto annuler(Long id) {
         BulletinPaie bulletin = findOrThrow(id);
         bulletin.annuler();
+        avanceDeductions.liberer(bulletin.getId());
         return getById(bulletin.getId());
     }
 
@@ -164,6 +169,7 @@ public class BulletinPaieServiceImpl implements BulletinPaieService {
             throw new BadRequestException(
                     "Un bulletin validé ou payé ne peut pas être supprimé.");
         }
+        avanceDeductions.liberer(bulletin.getId());
         bulletinPaieRepository.delete(bulletin);
     }
 
@@ -189,32 +195,6 @@ public class BulletinPaieServiceImpl implements BulletinPaieService {
 
     // ── helpers ──────────────────────────────────────────────
 
-    private BigDecimal calculerJoursAbsents(
-            Long employeId,
-            LocalDate debut,
-            LocalDate fin
-    ) {
-        List<Absence> absences =
-                absenceRepository.findApprouveesOverlapping(employeId, StatutAbsence.APPROUVEE, debut, fin);
-
-        long total = 0;
-        for (Absence a : absences) {
-            LocalDate from = a.getDateDebut().isBefore(debut) ? debut : a.getDateDebut();
-            LocalDate to = a.getDateFin().isAfter(fin) ? fin : a.getDateFin();
-            total += compterJoursOuvres(from, to);
-        }
-        return BigDecimal.valueOf(total);
-    }
-
-    private long compterJoursOuvres(LocalDate from, LocalDate to) {
-        long count = 0;
-        for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) {
-            if (d.getDayOfWeek() != DayOfWeek.SUNDAY) {
-                count++;
-            }
-        }
-        return count;
-    }
 
     private BulletinPaieDto toDtoWithPeriode(
             BulletinPaie bulletin,

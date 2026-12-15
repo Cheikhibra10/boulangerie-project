@@ -1,0 +1,37 @@
+# Mises à jour automatiques : une PR groupée par semaine et par type de dépendance.
+# Chaque PR passe par la CI ; avec `autoDeployTrigger: checksPass` (render.yaml), rien n'est déployé
+# tant qu'elle n'est pas fusionnée.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      mises-a-jour-mineures:
+        update-types: [minor, patch]
+    ignore:
+      # Un changement de version majeure de Spring Boot se prépare à la main (migration).
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major"]
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "docker"

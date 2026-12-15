@@ -1,9 +1,6 @@
 // ventes/mapper/LigneVenteMapper.java
 package com.boulangerie.ventes.mapper;
 
-import com.boulangerie.administration.model.Produit;
-import com.boulangerie.administration.repository.ProduitRepository;
-import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.mapper.EntityMapper;
 import com.boulangerie.ventes.dto.LigneVenteDto;
 import com.boulangerie.ventes.dto.LigneVenteRequestDto;

@@ -7,7 +7,6 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public interface ContratMapper {
 
-    @Mapping(target = "employeId", source = "employe.id")
     @Mapping(target = "employeNomComplet", expression = "java(contrat.getEmploye().getNomComplet())")
     ContratDto toDto(Contrat contrat);
 
@@ -23,10 +22,6 @@ public interface ContratMapper {
     @Mapping(target = "dateDebut", ignore = true)
     void updateEntity(UpdateContratRequest request, @MappingTarget Contrat contrat);
 
-    default Contrat toEntity(CreateContratRequest request, Employe employe) {
-        Contrat c = toEntity(request);
-        c.setEmploye(employe);
-        return c;
-    }
+
 }
 

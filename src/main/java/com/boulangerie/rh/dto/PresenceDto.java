@@ -12,6 +12,7 @@ public record PresenceDto(
         LocalDate date,
         StatutPresence statut,
         LocalTime heureArrivee,
-        LocalTime heureDepart
+        LocalTime heureDepart,
+        boolean departLendemain
 ) {}
 

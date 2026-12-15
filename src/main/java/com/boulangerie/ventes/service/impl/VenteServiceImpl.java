@@ -68,7 +68,7 @@ public class VenteServiceImpl implements VenteService {
                         vente.getCaisseId(),
                         TypeMouvement.PAIEMENT,
                         SensMouvement.ENTREE,
-                        TypePaiement.CASH,
+                        vente.getPaiement().getModePaiement(),
                         vente.getPaiement().getMontant(),
                         "Paiement vente #" + vente.getNumero()
                 )

@@ -2,11 +2,9 @@
 package com.boulangerie.stocks.service;
 
 import com.boulangerie.shared.dto.AutocompleteItemDto;
-import com.boulangerie.shared.dto.PageResponse;
 import com.boulangerie.stocks.dto.MouvementStockDto;
 import com.boulangerie.stocks.dto.MouvementStockFilter;
 import com.boulangerie.stocks.model.MouvementStock;
-import com.boulangerie.stocks.model.StatutMouvement;
 import com.boulangerie.stocks.model.TypeMouvementStock;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

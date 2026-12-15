@@ -1,6 +1,5 @@
 package com.boulangerie.livreurs.service;
 
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.livreurs.model.CompteLivreur;
 import com.boulangerie.livreurs.repository.CompteLivreurRepository;
 import lombok.RequiredArgsConstructor;

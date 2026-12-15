@@ -1,6 +1,5 @@
 package com.boulangerie.rh.repository;
 
-import com.boulangerie.administration.model.Utilisateur;
 import com.boulangerie.rh.model.Employe;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

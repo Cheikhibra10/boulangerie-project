@@ -15,6 +15,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -58,7 +59,8 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    @Operation(summary="Register un utilisateur")
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary="Créer un utilisateur (réservé aux administrateurs)")
     public ResponseEntity<UtilisateurDto> register(@Valid @RequestBody RegisterUtilisateurRequestDto request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(utilisateurService.register(request));
 

@@ -1,7 +1,5 @@
 package com.boulangerie.administration.security;
 
-import com.boulangerie.administration.model.Utilisateur;
-import com.boulangerie.administration.repository.UtilisateurRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;

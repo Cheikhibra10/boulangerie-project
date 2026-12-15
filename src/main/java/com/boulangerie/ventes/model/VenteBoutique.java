@@ -2,7 +2,6 @@
 package com.boulangerie.ventes.model;
 
 import com.boulangerie.administration.model.Utilisateur;
-import com.boulangerie.comptabilite.model.Caisse;
 import com.boulangerie.shared.exception.BadRequestException;
 import com.boulangerie.shared.model.AbstractAuditingEntity;
 import jakarta.persistence.*;

@@ -1,0 +1,20 @@
+C4Container
+    title Container Diagram — Boulangerie Project
+
+    Person(user, "Utilisateur")
+
+    System_Boundary(system, "Boulangerie Project") {
+        Container(api, "API Boulangerie", "Java 21 / Spring Boot", "REST + WebSocket STOMP")
+        ContainerDb(appdb, "Base applicative", "PostgreSQL", "Schéma métier")
+        ContainerDb(kcdb, "Base Keycloak", "PostgreSQL", "Identités")
+    }
+
+    System_Ext(keycloak, "Keycloak", "OIDC")
+    System_Ext(cloudinary, "Cloudinary", "Images")
+
+    Rel(user, keycloak, "S'authentifie")
+    Rel(user, api, "Utilise", "HTTPS / JWT")
+    Rel(api, appdb, "Lit et écrit", "JDBC")
+    Rel(api, keycloak, "Valide les jetons", "OIDC")
+    Rel(keycloak, kcdb, "Lit et écrit", "JDBC")
+    Rel(api, cloudinary, "Upload", "HTTPS")

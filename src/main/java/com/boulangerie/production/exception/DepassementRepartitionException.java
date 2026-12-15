@@ -1,7 +1,6 @@
 // production/exception/DepassementRepartitionException.java
 package com.boulangerie.production.exception;
 
-import com.boulangerie.shared.exception.BusinessException;
 import com.boulangerie.shared.exception.ConflictException;
 
 import java.math.BigDecimal;

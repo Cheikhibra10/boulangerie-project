@@ -69,6 +69,17 @@ public class BulletinPaie extends AbstractAuditingEntity {
     @Column(name = "date_paiement")
     private LocalDate datePaiement;
 
+    /** Why the gross salary exceeds the base: overtime and premiums, in minutes and amounts. */
+    @Embedded
+    private HeuresPaieDetail heures = new HeuresPaieDetail();
+
+    /** Gross = contractual base + overtime/premium pay. The invariant lives here, not in the service. */
+    public BulletinPaie definirSalaire(BigDecimal salaireBase, HeuresPaieDetail detail) {
+        this.heures = detail;
+        this.salaireBrut = salaireBase.add(detail.getPrimes());
+        return this;
+    }
+
     public void recalculerNet() {
         BigDecimal brut = salaireBrut != null ? salaireBrut : BigDecimal.ZERO;
         BigDecimal ret = retenues != null ? retenues : BigDecimal.ZERO;

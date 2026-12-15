@@ -1,0 +1,2 @@
+# Les scripts shell doivent rester en LF, meme sous Windows (sinon bash echoue sur les retours chariot)
+*.sh text eol=lf

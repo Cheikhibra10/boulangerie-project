@@ -29,6 +29,38 @@ public interface AbsenceRepository extends JpaRepository<Absence, Long>,
     );
 
     @Query("""
+    SELECT a FROM Absence a
+    WHERE a.employe.id = :employeId
+      AND a.dateDebut <= :fin
+      AND a.dateFin >= :debut
+      AND a.statut <> com.boulangerie.rh.model.StatutAbsence.ANNULEE
+      AND (
+        a.statut = com.boulangerie.rh.model.StatutAbsence.REFUSEE
+        OR a.type = com.boulangerie.rh.model.TypeAbsence.ABSENCE_INJUSTIFIEE
+      )
+    """)
+    List<Absence> findAbsencesDeductibles(
+            @Param("employeId") Long employeId,
+            @Param("debut") LocalDate debut,
+            @Param("fin") LocalDate fin
+    );
+
+    /** Pending requests (not unjustified absences): payroll must wait for a manager's decision. */
+    @Query("""
+    SELECT COUNT(a) FROM Absence a
+    WHERE a.employe.id = :employeId
+      AND a.dateDebut <= :fin
+      AND a.dateFin >= :debut
+      AND a.statut = com.boulangerie.rh.model.StatutAbsence.EN_ATTENTE
+      AND a.type <> com.boulangerie.rh.model.TypeAbsence.ABSENCE_INJUSTIFIEE
+    """)
+    long countEnAttenteDeDecision(
+            @Param("employeId") Long employeId,
+            @Param("debut") LocalDate debut,
+            @Param("fin") LocalDate fin
+    );
+
+    @Query("""
             SELECT a FROM Absence a
             JOIN FETCH a.employe e
             WHERE a.statut = :statut

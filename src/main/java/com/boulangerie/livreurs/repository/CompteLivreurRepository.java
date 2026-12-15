@@ -1,7 +1,6 @@
 // livreurs/repository/CompteLivreurRepository.java
 package com.boulangerie.livreurs.repository;
 
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.livreurs.model.CompteLivreur;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

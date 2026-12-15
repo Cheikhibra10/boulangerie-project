@@ -12,6 +12,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # Crée la base "keycloak" à la première initialisation du volume
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
     ports:
       - "5432:5432"
     networks:
@@ -22,6 +24,44 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: boulangerie-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - boulangerie-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: boulangerie-rabbitmq
+    restart: unless-stopped
+    command: >
+      sh -c "rabbitmq-plugins enable --offline rabbitmq_stomp &&
+      rabbitmq-server"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-guest}
+    ports:
+      - "61613:61613"
+      - "15672:15672"
+    networks:
+      - boulangerie-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   # ======================
   # Keycloak (Authentication)
@@ -90,6 +130,16 @@ services:
 
       # Server
       PORT: 8080
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      WEBSOCKET_BROKER_RELAY_ENABLED: ${WEBSOCKET_BROKER_RELAY_ENABLED:-false}
+      WEBSOCKET_BROKER_HOST: rabbitmq
+      WEBSOCKET_BROKER_STOMP_PORT: 61613
+      WEBSOCKET_BROKER_LOGIN: ${RABBITMQ_USER:-guest}
+      WEBSOCKET_BROKER_PASSCODE: ${RABBITMQ_PASSWORD:-guest}
+
+      # Origines autorisées du frontend (CORS + WebSocket), séparées par des virgules
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
     ports:
       - "8080:8080"
     networks:
@@ -98,6 +148,10 @@ services:
       postgres:
         condition: service_healthy
       keycloak:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
@@ -109,6 +163,7 @@ services:
 volumes:
   postgres_data:
   keycloak_data:
+  redis_data:
 
 networks:
   boulangerie-network:

@@ -3,7 +3,6 @@ package com.boulangerie.comptabilite.model;
 
 import com.boulangerie.administration.model.StatutPeriode;
 import com.boulangerie.comptabilite.exception.*;
-import com.boulangerie.comptabilite.utils.FinancialConstants;
 import com.boulangerie.shared.model.AbstractAuditingEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;

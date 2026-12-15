@@ -19,7 +19,6 @@ public final class FinancialConstants {
     public static final BigDecimal ZERO = BigDecimal.ZERO;
     
     // ===== PERIOD CONSTANTS =====
-    public static final int DEFAULT_SNAPSHOT_RETENTION_MONTHS = 24;
     
     private FinancialConstants() {
         throw new UnsupportedOperationException("Utility class");

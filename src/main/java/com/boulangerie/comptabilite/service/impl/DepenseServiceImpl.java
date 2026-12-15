@@ -13,7 +13,6 @@ import com.boulangerie.shared.dto.PageResponse;
 import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.model.*;
 import com.boulangerie.shared.utils.PageUtils;
-import com.boulangerie.shared.dto.MouvementCaisseEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;

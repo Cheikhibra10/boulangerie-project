@@ -1,0 +1,7 @@
+flowchart LR
+    User[Utilisateur] -->|"HTTPS REST/STOMP"| API[API Spring Boot]
+    User -->|"OIDC"| KC[Keycloak]
+    API -->|"JDBC"| APP[(PostgreSQL boulangerie)]
+    API -->|"OIDC/REST"| KC
+    KC -->|"JDBC"| KCDB[(PostgreSQL keycloak)]
+    API -->|"HTTPS"| CL[Cloudinary]

@@ -1,8 +1,6 @@
 // livreurs/model/LigneCompteLivreur.java
 package com.boulangerie.livreurs.model;
 
-import com.boulangerie.production.model.DestinationProduction;
-import com.boulangerie.shared.exception.BadRequestException;
 import com.boulangerie.shared.model.AbstractAuditingEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -4,7 +4,6 @@ import com.boulangerie.abonnements.dto.CreationAbonnementDto;
 import com.boulangerie.abonnements.model.Abonnement;
 import com.boulangerie.abonnements.model.CompteAbonnement;
 import com.boulangerie.abonnements.repository.CompteAbonnementRepository;
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.shared.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

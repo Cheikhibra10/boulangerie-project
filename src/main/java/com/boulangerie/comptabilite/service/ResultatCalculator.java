@@ -1,11 +1,9 @@
 package com.boulangerie.comptabilite.service;
 
 import com.boulangerie.comptabilite.dto.AggregatedData;
-import com.boulangerie.comptabilite.exception.PeriodeNonCloturableException;
 import com.boulangerie.comptabilite.model.Periode;
 import com.boulangerie.comptabilite.model.ResultatData;
 import com.boulangerie.comptabilite.utils.FinancialConstants;
-import com.boulangerie.shared.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

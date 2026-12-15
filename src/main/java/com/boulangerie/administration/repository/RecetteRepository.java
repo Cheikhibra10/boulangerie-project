@@ -1,6 +1,5 @@
 package com.boulangerie.administration.repository;
 
-import com.boulangerie.administration.model.Produit;
 import com.boulangerie.administration.model.Recette;
 import com.boulangerie.shared.repository.GenericRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

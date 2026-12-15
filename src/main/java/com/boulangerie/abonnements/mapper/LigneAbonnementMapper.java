@@ -1,9 +1,7 @@
 // abonnements/mapper/LigneAbonnementMapper.java
 package com.boulangerie.abonnements.mapper;
 
-import com.boulangerie.abonnements.dto.ClientAbonnementDto;
 import com.boulangerie.abonnements.dto.LigneAbonnementDto;
-import com.boulangerie.abonnements.model.Abonnement;
 import com.boulangerie.abonnements.model.LigneAbonnement;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.Mapper;

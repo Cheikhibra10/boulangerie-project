@@ -2,10 +2,12 @@ package com.boulangerie.notifications;
 
 import com.boulangerie.notifications.model.Notification;
 import com.boulangerie.shared.model.Notifiable;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+@Slf4j
 @Component
 public class NotificationEventListener {
 
@@ -19,15 +21,26 @@ public class NotificationEventListener {
         this.broadcaster = broadcaster;
     }
 
+    /**
+     * Après le commit de l'opération métier : enregistre la notification (partagée entre instances et conservée
+     * au redémarrage) puis la pousse aux clients connectés à cette instance. Les autres instances la relaient
+     * depuis la base. Une panne d'enregistrement n'empêche pas l'envoi en temps réel.
+     */
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onNotifiable(Notifiable event) {
+        String type = deriveType(event);
         Notification notification = new Notification(
-                deriveType(event),
+                type,
                 event.libelle(),
-                event.montant()
+                event.montant(),
+                NotificationAudience.rolesFor(type)
         );
 
-        store.add(notification);
+        try {
+            store.add(notification);
+        } catch (RuntimeException e) {
+            log.error("Notification {} non enregistrée (envoyée quand même en temps réel)", type, e);
+        }
         broadcaster.broadcast(notification);
     }
 

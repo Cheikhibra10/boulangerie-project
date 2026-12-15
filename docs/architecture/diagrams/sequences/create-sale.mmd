@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor Caissier
+    participant API as VenteController
+    participant Vente as VenteService
+    participant Stock as StockService
+    participant Caisse as CaisseListener
+    participant Notification as NotificationListener
+
+    Caissier->>API: POST /api/ventes
+    API->>Vente: créer la vente
+    Vente->>Stock: vérifier puis décrémenter
+    Vente->>Caisse: MouvementCaisseEvent
+    Note over Vente,Caisse: BEFORE_COMMIT
+    Caisse->>Caisse: créer le mouvement
+    Vente->>Notification: publier VentePayeeEvent
+    Note over Vente,Notification: AFTER_COMMIT
+    Notification-->>Caissier: notification STOMP

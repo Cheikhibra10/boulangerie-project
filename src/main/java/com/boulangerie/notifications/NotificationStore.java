@@ -9,13 +9,14 @@ public interface NotificationStore {
 
     void add(Notification notification);
 
-    List<Notification> findAll(boolean unreadOnly);
+    List<Notification> findAll(NotificationViewer viewer, boolean unreadOnly);
 
-    long countUnread();
+    long countUnread(NotificationViewer viewer);
 
-    Optional<Notification> markAsRead(String id);
+    Optional<Notification> markAsRead(String id, NotificationViewer viewer);
 
-    void markAllAsRead();
+    void markAllAsRead(NotificationViewer viewer);
 
+    /** Vide le magasin pour tout le monde : réservé aux administrateurs et managers (voir le contrôleur). */
     void clear();
 }

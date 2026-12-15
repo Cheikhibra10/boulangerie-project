@@ -20,5 +20,6 @@ public record BulletinPaieDto(
         BigDecimal joursTravailles,
         BigDecimal joursAbsents,
         StatutBulletin statut,
-        LocalDate datePaiement
+        LocalDate datePaiement,
+        HeuresPaieDto heures
 ) {}

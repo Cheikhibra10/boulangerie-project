@@ -8,3 +8,8 @@ target/
 application-dev.properties
 README.md
 *.log
+docs/
+.github/
+/*.sql
+migration/
+migration_old/

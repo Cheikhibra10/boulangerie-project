@@ -37,3 +37,24 @@ build/
 
 # VS Code
 .vscode/
+
+# Sauvegardes et exports de base de données (données réelles : ne jamais versionner)
+*backup*.sql
+*.dump
+*.backup
+
+# Variantes locales du fichier d'environnement (le modèle .env.example reste versionné)
+.env.*
+!.env.example
+
+# Dépôt Maven local et artefacts Windows
+.m2/
+NUL
+
+# Anciennes migrations non exécutées (Flyway lit src/main/resources/db/migration)
+migration_old/
+
+# Sauvegardes de base de données (scripts/db-backup.sh) : jamais dans Git
+/backups/
+*.dump
+*.dump.gpg

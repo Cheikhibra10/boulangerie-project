@@ -1,0 +1,22 @@
+C4Context
+    title System Context — Boulangerie Project
+
+    Person(admin, "Administrateur", "Gère les utilisateurs, les rôles et l'audit")
+    Person(manager, "Manager", "Pilote les ventes, achats, comptabilité et RH")
+    Person(cashier, "Caissier", "Encaisse les ventes et gère la caisse")
+    Person(production, "Gestionnaire de production", "Planifie et répartit la production")
+    Person(employee, "Employé", "Effectue son pointage")
+
+    System(app, "Boulangerie API", "Centralise les opérations métier, la sécurité et les notifications")
+    System_Ext(keycloak, "Keycloak", "Authentifie les utilisateurs")
+    System_Ext(postgres, "PostgreSQL", "Stocke les données applicatives")
+    System_Ext(cloudinary, "Cloudinary", "Stocke les images")
+
+    Rel(admin, app, "Administre")
+    Rel(manager, app, "Pilote")
+    Rel(cashier, app, "Encaisse")
+    Rel(production, app, "Produit")
+    Rel(employee, app, "Pointe")
+    Rel(app, keycloak, "Valide les JWT")
+    Rel(app, postgres, "Lit et écrit")
+    Rel(app, cloudinary, "Upload les images")

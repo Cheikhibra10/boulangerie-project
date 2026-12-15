@@ -1,7 +1,6 @@
 // livreurs/mapper/CompteRenduMapper.java
 package com.boulangerie.livreurs.mapper;
 
-import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.livreurs.dto.CompteRenduDto;
 import com.boulangerie.livreurs.model.CompteLivreurJournalier;
 import com.boulangerie.shared.mapper.EntityMapper;

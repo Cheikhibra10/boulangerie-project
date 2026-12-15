@@ -6,7 +6,6 @@ import com.boulangerie.administration.service.ProduitService;
 import com.boulangerie.comptabilite.dto.AggregatedData;
 import com.boulangerie.comptabilite.model.Periode;
 import com.boulangerie.comptabilite.api.FinanceStatistics;
-import com.boulangerie.comptabilite.utils.ProduitCodes;
 import com.boulangerie.livreurs.api.LivreurStatisticsApi;
 import com.boulangerie.ventes.api.LigneVenteBoutiqueStatisticsApi;
 import lombok.Builder;

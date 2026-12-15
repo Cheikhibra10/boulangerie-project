@@ -1,7 +1,6 @@
 // ventes/model/LigneVenteBoutique.java
 package com.boulangerie.ventes.model;
 
-import com.boulangerie.administration.model.Produit;
 import com.boulangerie.shared.exception.BadRequestException;
 import com.boulangerie.shared.model.AbstractAuditingEntity;
 import jakarta.persistence.*;

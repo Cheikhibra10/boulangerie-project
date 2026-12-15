@@ -1,8 +1,6 @@
 package com.boulangerie.livreurs.service;
 
-import com.boulangerie.comptabilite.model.Caisse;
 import com.boulangerie.shared.model.TypePaiement;
-import com.boulangerie.comptabilite.service.CaisseService;
 import com.boulangerie.livreurs.dto.ClotureCompteRenduDto;
 import com.boulangerie.livreurs.dto.VersementLivreurDto;
 import com.boulangerie.livreurs.model.CompteLivreurJournalier;

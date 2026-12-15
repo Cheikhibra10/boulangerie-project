@@ -79,6 +79,15 @@ public class AvanceSalaire extends AbstractAuditingEntity {
         this.bulletinId = bulletinId;
     }
 
+    /** Cancelled/deleted payslip: the advance must be deducted again on the next one. */
+    public void reactiver() {
+        if (statut != StatutAvance.DEDUITE) {
+            throw new BadRequestException("Seule une avance déduite peut être réactivée.");
+        }
+        this.statut = StatutAvance.APPROUVEE;
+        this.bulletinId = null;
+    }
+
     public void annuler() {
         if (statut == StatutAvance.DEDUITE) {
             throw new BadRequestException("Une avance déjà déduite ne peut pas être annulée.");

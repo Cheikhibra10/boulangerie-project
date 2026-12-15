@@ -2,7 +2,6 @@
 package com.boulangerie.comptabilite.exception;
 
 import com.boulangerie.shared.exception.BadRequestException;
-import com.boulangerie.shared.exception.BusinessException;
 
 public class CaisseFermeeException extends BadRequestException {
     public CaisseFermeeException() {

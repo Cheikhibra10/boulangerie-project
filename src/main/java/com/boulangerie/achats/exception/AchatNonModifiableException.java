@@ -1,8 +1,6 @@
 package com.boulangerie.achats.exception;
 
-import com.boulangerie.achats.model.StatutAchat;
 import com.boulangerie.achats.model.StatutReception;
-import com.boulangerie.shared.exception.BusinessException;
 import com.boulangerie.shared.exception.ConflictException;
 
 public class AchatNonModifiableException extends ConflictException {

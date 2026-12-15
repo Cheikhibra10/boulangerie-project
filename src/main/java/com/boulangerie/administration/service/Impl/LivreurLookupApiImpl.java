@@ -3,7 +3,6 @@ package com.boulangerie.administration.service.Impl;
 import com.boulangerie.administration.api.LivreurLookupApi;
 import com.boulangerie.administration.model.Livreur;
 import com.boulangerie.administration.repository.LivreurRepository;
-import com.boulangerie.shared.exception.BadRequestException;
 import com.boulangerie.shared.exception.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

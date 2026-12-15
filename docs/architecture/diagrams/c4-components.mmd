@@ -1,0 +1,19 @@
+C4Component
+    title Component Diagram — API Boulangerie
+
+    Container_Boundary(api, "API Boulangerie") {
+        Component(controller, "Controllers", "Spring MVC", "Reçoit les requêtes")
+        Component(module, "Modules métier", "Spring Modulith", "Applique les règles")
+        Component(event, "Événements", "ApplicationEvent", "Couple les effets")
+        Component(repository, "Repositories", "Spring Data JPA", "Accède aux données")
+        Component(security, "Sécurité", "Spring Security", "Valide identité et rôles")
+    }
+
+    ContainerDb(db, "PostgreSQL", "Données")
+
+    Rel(controller, security, "Contrôle")
+    Rel(controller, module, "Invoque")
+    Rel(module, event, "Publie")
+    Rel(event, module, "Consomme")
+    Rel(module, repository, "Lit/écrit")
+    Rel(repository, db, "JDBC")

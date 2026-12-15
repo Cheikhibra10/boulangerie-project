@@ -1,9 +1,7 @@
 package com.boulangerie.production.service.impl;
 
 import com.boulangerie.administration.model.*;
-import com.boulangerie.administration.repository.IngredientRepository;
 import com.boulangerie.administration.repository.RecetteIngredientRepository;
-import com.boulangerie.administration.repository.RecetteRepository;
 import com.boulangerie.administration.service.LivreurService;
 import com.boulangerie.administration.service.ProduitService;
 import com.boulangerie.production.api.*;
@@ -14,7 +12,6 @@ import com.boulangerie.production.model.LotProduction;
 import com.boulangerie.production.repository.DestinationProductionRepository;
 import com.boulangerie.production.repository.LotProductionRepository;
 import com.boulangerie.production.service.ProductionReportingService;
-import com.boulangerie.shared.dto.ConsommationIngredient;
 import com.boulangerie.shared.exception.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -359,14 +356,11 @@ public class ProductionReportingServiceImpl
 
         return switch (produit.getLibelle()) {
 
-            case "GP_1KG" ->
-                    "GP";
+            case "GP_1KG" -> "GP";
 
-            case "GP_1/2KG" ->
-                    "PP";
+            case "GP_1/2KG" -> "PP";
 
-            default ->
-                    "AUTRE";
+            default -> "AUTRE";
         };
     }
 

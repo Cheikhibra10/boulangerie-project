@@ -2,10 +2,7 @@ package com.boulangerie.administration.mapper;
 
 import com.boulangerie.administration.dto.ProduitDto;
 import com.boulangerie.administration.dto.ProduitUpdateDto;
-import com.boulangerie.administration.model.CategorieProduit;
 import com.boulangerie.administration.model.Produit;
-import com.boulangerie.administration.repository.CategorieProduitRepository;
-import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,14 +1,9 @@
 // production/mapper/DestinationMapper.java
 package com.boulangerie.production.mapper;
 
-import com.boulangerie.administration.model.Livreur;
-import com.boulangerie.administration.model.Produit;
-import com.boulangerie.administration.repository.LivreurRepository;
-import com.boulangerie.administration.repository.ProduitRepository;
 import com.boulangerie.production.dto.DestinationDto;
 import com.boulangerie.production.dto.DestinationRequestDto;
 import com.boulangerie.production.model.DestinationProduction;
-import com.boulangerie.shared.exception.EntityNotFoundException;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;

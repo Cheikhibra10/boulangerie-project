@@ -3,7 +3,6 @@ package com.boulangerie.rh.controller;
 import com.boulangerie.rh.dto.*;
 import com.boulangerie.rh.model.*;
 import com.boulangerie.rh.service.AbsenceService;
-import com.boulangerie.rh.service.impl.AbsenceServiceImpl;
 import com.boulangerie.shared.dto.PageResponse;
 import com.boulangerie.shared.utils.PageUtils;
 import io.swagger.v3.oas.annotations.Operation;

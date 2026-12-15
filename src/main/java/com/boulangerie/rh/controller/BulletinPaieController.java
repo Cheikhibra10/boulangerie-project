@@ -114,6 +114,7 @@ public class BulletinPaieController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     @Operation(summary = "Supprimer un bulletin de paie")
     public void delete(@PathVariable Long id) {
         bulletinPaieService.delete(id);

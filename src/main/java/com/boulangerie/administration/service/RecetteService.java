@@ -4,7 +4,6 @@ import com.boulangerie.administration.dto.RecetteDto;
 import com.boulangerie.administration.dto.RecetteFilter;
 import com.boulangerie.administration.model.Recette;
 import com.boulangerie.shared.dto.AutocompleteItemDto;
-import com.boulangerie.shared.dto.PageResponse;
 import com.boulangerie.shared.service.DefaultService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

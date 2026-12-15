@@ -1,6 +1,5 @@
 package com.boulangerie.abonnements.exception;
 
-import com.boulangerie.shared.exception.BusinessException;
 import com.boulangerie.shared.exception.ConflictException;
 
 import java.math.BigDecimal;

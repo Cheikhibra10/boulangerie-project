@@ -16,7 +16,8 @@ import java.time.LocalDate;
         indexes = {
                 @Index(name = "idx_contrat_employe_id", columnList = "employe_id"),
                 @Index(name = "idx_contrat_statut", columnList = "statut"),
-                @Index(name = "idx_contrat_type", columnList = "type")
+                @Index(name = "idx_contrat_type", columnList = "type"),
+                @Index(name = "idx_contrat_equipe", columnList = "equipe")
         }
 )
 @Getter
@@ -48,9 +49,25 @@ public class Contrat extends AbstractAuditingEntity {
     @Column(length = 100)
     private String poste;
 
+    /** Shift: MATIN / SOIR / NUIT (8h each) */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Equipe equipe;
+
+    /**
+     * Weekly rest day for JOURNALIER (ISO: 1 = Monday … 7 = Sunday).
+     * Required when type == JOURNALIER.
+     */
+    @Column(name = "jour_repos")
+    private Integer jourRepos;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatutContrat statut = StatutContrat.ACTIF;
+
+    public boolean isJournalier() {
+        return type == TypeContrat.JOURNALIER;
+    }
 
     public void valider() {
         if (dateDebut == null) {
@@ -69,12 +86,14 @@ public class Contrat extends AbstractAuditingEntity {
         if (type == TypeContrat.CDD && dateFin == null) {
             throw new BadRequestException("Un CDD doit avoir une date de fin.");
         }
+        if (type == TypeContrat.JOURNALIER) {
+            if (jourRepos == null || jourRepos < 1 || jourRepos > 7) {
+                throw new BadRequestException(
+                        "Un contrat journalier doit avoir un jour de repos (1=lundi … 7=dimanche).");
+            }
+        }
     }
 
-    /**
-     * True if this contract overlaps [periodeDebut, periodeFin].
-     * CDI: dateFin may be null (open-ended).
-     */
     public boolean couvre(LocalDate periodeDebut, LocalDate periodeFin) {
         if (periodeDebut == null || periodeFin == null || dateDebut == null) {
             return false;

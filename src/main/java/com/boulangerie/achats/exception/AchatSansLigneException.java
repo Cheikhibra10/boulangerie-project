@@ -1,6 +1,5 @@
 package com.boulangerie.achats.exception;
 
-import com.boulangerie.shared.exception.BadRequestException;
 import com.boulangerie.shared.exception.ConflictException;
 
 public class AchatSansLigneException extends ConflictException{

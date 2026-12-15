@@ -1,9 +1,7 @@
 package com.boulangerie.comptabilite.internal;
 
 import com.boulangerie.comptabilite.api.AccountingPeriodApi;
-import com.boulangerie.comptabilite.exception.PeriodeDejaFermeeException;
 import com.boulangerie.comptabilite.exception.*;
-import com.boulangerie.comptabilite.exception.PeriodeNotFoundException;
 import com.boulangerie.comptabilite.model.Periode;
 import com.boulangerie.comptabilite.repository.PeriodeRepository;
 import lombok.RequiredArgsConstructor;

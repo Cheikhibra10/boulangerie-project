@@ -3,7 +3,6 @@ package com.boulangerie.abonnements.mapper;
 
 import com.boulangerie.abonnements.dto.AbonnementDto;
 import com.boulangerie.abonnements.model.Abonnement;
-import com.boulangerie.abonnements.model.LigneAbonnement;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

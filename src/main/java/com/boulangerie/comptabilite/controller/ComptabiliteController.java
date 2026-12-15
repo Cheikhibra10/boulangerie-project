@@ -4,8 +4,6 @@ import com.boulangerie.comptabilite.dto.VersementsRapportMensuelDto;
 import com.boulangerie.comptabilite.service.VersementsCsvExportService;
 import com.boulangerie.comptabilite.service.VersementsExcelExportService;
 import com.boulangerie.comptabilite.service.VersementsReportingService;
-import com.boulangerie.production.api.ProductionMensuelleReportDto;
-import com.boulangerie.production.service.ProductionReportingService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;

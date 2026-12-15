@@ -2,7 +2,6 @@
 package com.boulangerie.ventes.dto;
 
 import com.boulangerie.shared.dto.AbstractAuditingDto;
-import com.boulangerie.shared.model.TypePaiement;
 import com.boulangerie.ventes.model.StatutVente;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;

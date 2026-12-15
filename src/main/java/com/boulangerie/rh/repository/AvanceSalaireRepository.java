@@ -14,9 +14,11 @@ import java.util.List;
 @Repository
 public interface AvanceSalaireRepository
         extends JpaRepository<AvanceSalaire, Long>,
-                JpaSpecificationExecutor<AvanceSalaire> {
+        JpaSpecificationExecutor<AvanceSalaire> {
 
     List<AvanceSalaire> findByEmployeIdAndStatut(Long employeId, StatutAvance statut);
+
+    List<AvanceSalaire> findByBulletinId(Long bulletinId);
 
     @Query("""
             SELECT COALESCE(SUM(a.montant), 0)

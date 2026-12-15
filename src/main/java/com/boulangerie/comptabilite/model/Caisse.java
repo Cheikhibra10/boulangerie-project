@@ -89,8 +89,12 @@ public class Caisse extends AbstractAuditingEntity {
 
         verifierOuverte();
 
-        if (soldePhysique == null) {
+        if (soldePhysique == null || soldePhysique.signum() < 0) {
             throw new BadRequestException("Le solde physique est obligatoire.");
+        }
+
+        if (soldeTheorique == null) {
+            throw new BadRequestException("Le solde théorique est obligatoire.");
         }
 
         this.dateFermeture = Instant.now();

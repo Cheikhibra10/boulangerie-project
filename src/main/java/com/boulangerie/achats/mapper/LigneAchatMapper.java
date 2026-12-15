@@ -1,7 +1,6 @@
 package com.boulangerie.achats.mapper;
 
 import com.boulangerie.achats.dto.LigneAchatDto;
-import com.boulangerie.achats.dto.LigneAchatRequestDto;
 import com.boulangerie.achats.model.LigneAchat;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

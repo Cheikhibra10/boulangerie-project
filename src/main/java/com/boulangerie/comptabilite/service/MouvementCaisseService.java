@@ -5,7 +5,6 @@ import com.boulangerie.comptabilite.model.Caisse;
 import com.boulangerie.comptabilite.dto.MouvementCaisseDto;
 import com.boulangerie.comptabilite.model.MouvementCaisse;
 import com.boulangerie.shared.dto.AutocompleteItemDto;
-import com.boulangerie.shared.dto.PageResponse;
 import com.boulangerie.shared.model.*;
 import com.boulangerie.shared.model.TypePaiement;
 import com.boulangerie.comptabilite.dto.MouvementCaisseFilter;

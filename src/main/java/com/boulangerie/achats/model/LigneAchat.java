@@ -132,10 +132,6 @@ public class LigneAchat extends AbstractAuditingEntity {
             throw new BadRequestException("Le motif du retour est obligatoire.");
         }
 
-        if (this.quantiteRetournee.compareTo(getQuantiteDisponiblePourRetour()) > 0) {
-            this.motifRetour = null;
-        }
-
         if (quantiteRetournee.compareTo(getQuantiteAcceptee()) > 0) {
             throw new BadRequestException(
                     "Impossible de retourner plus que la quantité acceptée."

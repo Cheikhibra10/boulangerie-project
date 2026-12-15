@@ -1,8 +1,6 @@
 package com.boulangerie.abonnements.service;
 
 import com.boulangerie.abonnements.model.Client;
-import com.boulangerie.abonnements.repository.ClientRepository;
-import com.boulangerie.shared.exception.ConflictException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

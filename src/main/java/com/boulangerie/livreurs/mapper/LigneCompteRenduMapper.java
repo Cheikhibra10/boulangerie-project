@@ -3,9 +3,7 @@ package com.boulangerie.livreurs.mapper;
 
 import com.boulangerie.livreurs.dto.LigneCompteRenduDto;
 import com.boulangerie.livreurs.dto.LigneCompteRenduRequestDto;
-import com.boulangerie.livreurs.model.CompteLivreurJournalier;
 import com.boulangerie.livreurs.model.LigneCompteLivreur;
-import com.boulangerie.production.model.DestinationProduction;
 import com.boulangerie.shared.mapper.EntityMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

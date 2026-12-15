@@ -1,6 +1,5 @@
 package com.boulangerie.abonnements.service.impl;
 
-import com.boulangerie.abonnements.dto.ConsommationDto;
 import com.boulangerie.abonnements.dto.ConsommationImportResultDto;
 import com.boulangerie.abonnements.dto.ImportConsommationCommand;
 import com.boulangerie.abonnements.dto.ImportConsommationStats;
@@ -10,7 +9,6 @@ import com.boulangerie.abonnements.repository.LigneAbonnementRepository;
 import com.boulangerie.abonnements.service.AbonnementConsommationImportService;
 import com.boulangerie.abonnements.service.AbonnementService;
 import com.boulangerie.abonnements.service.ExcelImportService;
-import com.boulangerie.reporting.service.impl.ExcelExportServiceImpl;
 import com.boulangerie.shared.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.*;

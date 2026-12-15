@@ -1,6 +1,5 @@
 package com.boulangerie.rh.repository;
 
-import com.boulangerie.rh.dto.MasseSalarialeAggregate;
 import com.boulangerie.rh.model.BulletinPaie;
 import com.boulangerie.rh.model.StatutBulletin;
 import org.springframework.data.jpa.repository.JpaRepository;

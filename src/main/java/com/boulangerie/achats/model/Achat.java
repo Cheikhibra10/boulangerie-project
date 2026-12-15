@@ -210,7 +210,9 @@ public class Achat extends AbstractAuditingEntity {
     }
 
     public boolean estModifiable() {
-        return estActif() && statutReception == StatutReception.EN_ATTENTE || statutReception == StatutReception.PARTIELLE;
+        return estActif()
+                && (statutReception == StatutReception.EN_ATTENTE
+                || statutReception == StatutReception.PARTIELLE);
     }
 
     public LigneAchat getLigne(Long ligneId) {

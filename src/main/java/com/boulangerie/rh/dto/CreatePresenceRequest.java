@@ -11,6 +11,7 @@ public record CreatePresenceRequest(
         @NotNull LocalDate date,
         @NotNull StatutPresence statut,
         LocalTime heureArrivee,
-        LocalTime heureDepart
+        LocalTime heureDepart,
+        boolean departLendemain // true = night shift ending the next calendar day
 ) {
 }
