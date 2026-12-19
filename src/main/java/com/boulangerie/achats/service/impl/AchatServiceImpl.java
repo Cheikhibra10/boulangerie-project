@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -145,11 +146,15 @@ public class AchatServiceImpl implements AchatService {
                 achatId,
                 currentUserService.getCurrentUser().getNom());
 
+        String ingredients = achat.getLignes().stream()
+                .map(ligne -> ligne.getIngredient().getLibelle())
+                .distinct()
+                .collect(Collectors.joining(", "));
         publisher.publishEvent(new AchatReceptionneEvent(
                 achat.getId(),
                 achat.getFournisseur().getNom(),
                 achat.getMontantTotal(),
-                "Achat #" + achat.getId() + " réceptionné — " + achat.getFournisseur().getNom()
+                "Achat " + ingredients + " réceptionné — " + achat.getFournisseur().getNom()
         ));
 
         return achatMapper.toDto(achat);

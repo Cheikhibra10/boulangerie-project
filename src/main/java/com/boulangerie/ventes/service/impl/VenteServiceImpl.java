@@ -70,7 +70,8 @@ public class VenteServiceImpl implements VenteService {
                         SensMouvement.ENTREE,
                         vente.getPaiement().getModePaiement(),
                         vente.getPaiement().getMontant(),
-                        "Paiement vente #" + vente.getNumero()
+                        "Paiement vente #" + vente.getNumero(),
+                        "Paiement d'une vente en boutique"
                 )
         );
         return venteMapper.toDto(vente);

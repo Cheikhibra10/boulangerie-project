@@ -89,13 +89,14 @@ public class CompteRenduLivreurServiceImpl implements CompteRenduLivreurService 
                 journalier.getTotalAVerser(),
                 journalier.getReliquatFin(),
                 currentUserService.getCurrentUser().getNom());
+        LivreurLookupApi.LivreurInfo livreur = livreurLookupApi.getByIdOrThrow(journalier.getLivreurId());
         publisher.publishEvent(
                 new CompteRenduLivreurClotureEvent(
                         journalier.getVersementsDuJour(),
                         TypeMouvement.VERSEMENT_LIVREUR,
                         SensMouvement.ENTREE,
                         TypePaiement.CASH,
-                        "Versement livreur #" + journalier.getLivreurId()
+                        "Versement du livreur " + livreur.prenom() + " " + livreur.nom()
                                 )
         );
         return compteRenduMapper.toDto(journalier);

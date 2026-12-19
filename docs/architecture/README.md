@@ -194,7 +194,7 @@ Les modules publient des événements Spring (`ApplicationEventPublisher`). Deux
 | `BEFORE_COMMIT` | Écritures comptables (mouvements de caisse) | L'effet fait partie de la **même transaction** que l'opération métier : tout réussit ou tout est annulé |
 | `AFTER_COMMIT` | Notifications temps réel, journal d'audit | L'effet n'a lieu que si la transaction est **validée** |
 
-Les événements qui doivent être notifiés implémentent l'interface marqueur `Notifiable` (libellé et montant) ; le type de notification est dérivé du nom de la classe.
+Les événements qui doivent être notifiés implémentent `Notifiable` (libellé, montant et, au besoin, un message de notification distinct) ; le type de notification est dérivé du nom de la classe. Les messages destinés aux utilisateurs privilégient les libellés métier, tandis que les libellés comptables conservent leur traçabilité.
 
 ### 5.2 Catalogue
 

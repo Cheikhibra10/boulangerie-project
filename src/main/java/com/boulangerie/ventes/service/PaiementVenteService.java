@@ -22,7 +22,8 @@ public class PaiementVenteService {
                 montant,
                 TypeMouvement.REMBOURSEMENT_VENTE,
                 SensMouvement.SORTIE,
-                "Remboursement retour vente #" + vente.getNumero()
+                "Remboursement retour vente #" + vente.getNumero(),
+                "Remboursement d'un retour de vente en boutique"
         );
     }
 
@@ -33,7 +34,8 @@ public class PaiementVenteService {
                 montant,
                 TypeMouvement.COMPLEMENT_PAIEMENT_VENTE,
                 SensMouvement.ENTREE,
-                "Complément de paiement vente #" + vente.getNumero()
+                "Complément de paiement vente #" + vente.getNumero(),
+                "Complément de paiement d'une vente en boutique"
         );
     }
 
@@ -47,7 +49,11 @@ public class PaiementVenteService {
                 "Annulation vente #" + vente.getNumero()
                         + (motif == null || motif.isBlank()
                         ? ""
-                        : " - " + motif)
+                        : " - " + motif),
+                "Annulation d'une vente en boutique"
+                        + (motif == null || motif.isBlank()
+                        ? ""
+                        : " — " + motif)
         );
     }
 
@@ -56,7 +62,8 @@ public class PaiementVenteService {
             BigDecimal montant,
             TypeMouvement type,
             SensMouvement sens,
-            String libelle) {
+            String libelle,
+            String notificationMessage) {
 
         if (montant == null || montant.signum() <= 0) {
             return;
@@ -69,7 +76,8 @@ public class PaiementVenteService {
                         sens,
                         vente.getPaiement().getModePaiement(),
                         montant,
-                        libelle
+                        libelle,
+                        notificationMessage
                 )
         );
     }

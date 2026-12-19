@@ -31,7 +31,7 @@ public class NotificationEventListener {
         String type = deriveType(event);
         Notification notification = new Notification(
                 type,
-                event.libelle(),
+                event.notificationMessage(),
                 event.montant(),
                 NotificationAudience.rolesFor(type)
         );

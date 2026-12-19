@@ -13,6 +13,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -56,6 +58,7 @@ public class PeriodeSchedulingService {
         }
 
         Long id = ouverte.get().getId();
+        String mois = formaterMois(YearMonth.from(ouverte.get().getDateDebut()));
 
         try {
             periodeManagementService.fermerPeriode(id);
@@ -64,7 +67,7 @@ public class PeriodeSchedulingService {
             log.info("Période #{} clôturée automatiquement", id);
 
             publisher.publishEvent(new PeriodeAutomatiqueEvent(
-                    id, true, "Période #" + id + " clôturée automatiquement"
+                    id, true, "Période de " + mois + " clôturée automatiquement"
             ));
 
             return true;
@@ -73,8 +76,8 @@ public class PeriodeSchedulingService {
 
             publisher.publishEvent(new PeriodeAutomatiqueEvent(
                     id, false,
-                    "⚠️ Échec de la clôture automatique de la période #" + id
-                            + " — intervention manuelle requise (" + ex.getMessage() + ")"
+                    "Échec de la clôture automatique de la période de " + mois
+                            + " — intervention manuelle requise"
             ));
 
             return false;
@@ -97,16 +100,20 @@ public class PeriodeSchedulingService {
 
             publisher.publishEvent(new PeriodeAutomatiqueEvent(
                     nouvelle.getId(), true,
-                    "Nouvelle période ouverte automatiquement : " + moisCourant
+                    "Nouvelle période ouverte automatiquement : " + formaterMois(moisCourant)
             ));
         } catch (Exception ex) {
             log.error("Échec de l'ouverture automatique de la période pour {} : {}", moisCourant, ex.getMessage(), ex);
 
             publisher.publishEvent(new PeriodeAutomatiqueEvent(
                     null, false,
-                    "⚠️ Échec de l'ouverture automatique de la période pour " + moisCourant
+                    "Échec de l'ouverture automatique de la période pour " + formaterMois(moisCourant)
                             + " — intervention manuelle requise"
             ));
         }
+    }
+
+    private static String formaterMois(YearMonth mois) {
+        return mois.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.FRENCH));
     }
 }

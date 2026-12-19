@@ -7,4 +7,9 @@ public interface Notifiable {
     String libelle();
 
     BigDecimal montant();
+
+    /** User-facing message; defaults to the event label. */
+    default String notificationMessage() {
+        return libelle();
+    }
 }
