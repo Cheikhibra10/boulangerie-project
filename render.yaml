@@ -23,8 +23,9 @@ services:
     # À ADAPTER : 512 Mo (`starter`) est juste pour Spring Boot + Hibernate ; `standard` (2 Go) est plus confortable.
     plan: starter
 
-    # Déploie seulement après réussite de la CI (et non à chaque commit).
-    autoDeployTrigger: checksPass
+    # Le workflow GitHub Actions déclenche le déploiement après ses vérifications.
+    # Évite un second déploiement automatique par Render.
+    autoDeployTrigger: off
 
     # Route publique (statut seul). La nouvelle version doit répondre avant de recevoir le trafic :
     # un déploiement qui échoue (migration en erreur, mauvaise config) laisse l'ancienne version en service.

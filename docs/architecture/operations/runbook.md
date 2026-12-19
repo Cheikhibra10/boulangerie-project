@@ -58,22 +58,24 @@ L'application lit le port dans la variable `PORT` (défaut 8080) et toute sa con
 
 ### 2.5 Déploiement continu sur Render
 
-Flux de l'API : **pull request → CI → fusion dans `master` → déploiement Render uniquement si tous les contrôles GitHub sont verts → la nouvelle version doit répondre sur `/actuator/health` avant de recevoir le trafic**. Un déploiement qui échoue (migration en erreur, mauvaise configuration) laisse donc l'ancienne version en service.
+Flux de l'API : **pull request → CI → fusion/push dans `master` ou `main` → le job CD appelle le deploy hook Render seulement si les tests et la construction Docker réussissent → Render vérifie `/actuator/health` avant d'envoyer le trafic**. Un déploiement qui échoue (migration en erreur, mauvaise configuration) laisse donc l'ancienne version en service. Les pull requests et les lancements manuels du workflow ne déploient pas.
 
 | Service | Source | Déploiement |
 | --- | --- | --- |
-| API (`boulangerie-api`) | Dépôt Git + `Dockerfile` | **Automatique** après réussite de la CI |
+| API (`boulangerie-api`) | Dépôt Git + `Dockerfile` | **Automatique** via le deploy hook après réussite de la CI |
 | Keycloak (`boulangerie-keycloak`) | Image officielle `quay.io/keycloak/keycloak` | **Manuel** : changement du tag d'image, après sauvegarde de sa base |
 
 **Mise en place (une seule fois), deux options :**
 
 | Option | Quand | Étapes |
 | --- | --- | --- |
-| **Services existants** | Ils tournent déjà sur Render (cas actuel) | API : *Settings → Build & Deploy → Auto-Deploy → **After CI Checks Pass*** |
-| **Blueprint** (`render.yaml`) | Nouvel environnement reproductible | *New → Blueprint*, choisir le dépôt, saisir une fois les secrets. ⚠️ Cela crée de **nouveaux** services facturés selon `plan` et un Keycloak **vide** (sans votre realm) ; pour piloter des services existants, donner à `name` leur nom exact |
+| **Services existants** | Ils tournent déjà sur Render (cas actuel) | Créer un deploy hook pour l'API dans *Settings → Build & Deploy*, puis enregistrer son URL dans GitHub : *Settings → Secrets and variables → Actions → New repository secret*, nom `RENDER_DEPLOY_HOOK_URL`. Mettre l'Auto-Deploy Render de l'API sur **No** pour éviter un déploiement en double. |
+| **Blueprint** (`render.yaml`) | Nouvel environnement reproductible | *New → Blueprint*, choisir le dépôt, saisir une fois les secrets, puis créer un deploy hook pour l'API et l'enregistrer comme secret GitHub `RENDER_DEPLOY_HOOK_URL`. ⚠️ Cela crée de **nouveaux** services facturés selon `plan` et un Keycloak **vide** (sans votre realm) ; pour piloter des services existants, donner à `name` leur nom exact |
 
 À vérifier dans `render.yaml` ou le tableau de bord :
 
+- Le hook doit appartenir au service web de l'API (pas à Keycloak). Traiter son URL comme un secret : toute personne qui la possède peut déclencher un déploiement.
+- Dans GitHub, le job `deploy-render` doit apparaître après `build-and-test` et `docker-build`. Il ne s'exécute que sur un push vers `master` ou `main`.
 - **Région** identique pour l'API, Keycloak et les bases PostgreSQL (sinon les adresses internes sont injoignables).
 - `SPRING_DATASOURCE_URL` et `KC_DB_URL` au format **JDBC** (`jdbc:postgresql://<hôte-interne>:5432/<base>`), pas l'URL `postgres://` de Render. Keycloak utilise sa **propre base** (`keycloak`).
 - **Adresses de Keycloak** : `KC_HOSTNAME`, `KEYCLOAK_SERVER_URL` et `KEYCLOAK_ISSUER_URI` utilisent la **même URL publique** `https://<keycloak>.onrender.com`. Si l'émetteur (`iss`) des jetons diffère de `KEYCLOAK_ISSUER_URI`, tous les appels renvoient 401 (voir section 7).
